@@ -31,8 +31,9 @@ export function Hero() {
   });
   const portraitY = useTransform(scrollYProgress, [0, 1], ['0%', '14%']);
   const portraitScale = useTransform(scrollYProgress, [0, 1], [1, 1.07]);
-  const contentY = useTransform(scrollYProgress, [0, 1], [0, -32]);
-  const contentOpacity = useTransform(scrollYProgress, [0, 0.82, 1], [1, 0.94, 0.35]);
+  const heroVeilOpacity = useTransform(scrollYProgress, [0, 0.78], [0, 0.68]);
+  const contentY = useTransform(scrollYProgress, [0, 1], [0, -28]);
+  const contentOpacity = useTransform(scrollYProgress, [0, 0.65, 0.95], [1, 0.85, 0.15]);
 
   return (
     <section
@@ -41,7 +42,7 @@ export function Hero() {
       className="order-1 hero-full-screen relative flex w-full flex-col justify-between overflow-x-clip bg-[#0b0c0b]"
     >
       {/* Subtle Neutral Spotlight Ambient Highlight */}
-      <Spotlight className="hidden md:block" fill="rgba(245, 242, 235, 0.045)" />
+      <Spotlight fill="rgba(245, 242, 235, 0.045)" />
 
       {/* Full-Bleed Portrait Extending Cleanly Above Notch / Safe-Area Edge */}
       <div
@@ -55,12 +56,19 @@ export function Hero() {
           <motion.img
             src="/akilesh-hero.jpg"
             alt="Akilesh Jayaraman (0xtan3)"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.75, ease: EASE_OUT_EXPO }}
-            className="h-full w-full object-cover object-[70%_16%] sm:object-[62%_16%]"
+            initial={{ opacity: 0, scale: 1.07 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1.05, ease: EASE_OUT_EXPO }}
+            className="h-full w-full object-cover object-[70%_16%] will-change-transform sm:object-[62%_16%]"
           />
         </motion.div>
+
+        {/* Silky GPU-composited scroll curtain dimming portrait smoothly without pixel shift jitter */}
+        <motion.div
+          aria-hidden="true"
+          style={{ opacity: heroVeilOpacity }}
+          className="pointer-events-none absolute inset-0 bg-[#0b0c0b] will-change-[opacity]"
+        />
 
         {/* Desktop horizontal dark gradient melting seamlessly into #0b0c0b */}
         <div
@@ -123,8 +131,8 @@ export function Hero() {
       {/* Bottom Anchor Row Seated Within 100svh Safe Area on Mobile & Full Frame on Desktop */}
       <div className="relative z-20 flex min-h-[100svh] w-full flex-col justify-end md:min-h-0">
         <motion.div
-          style={canParallax ? { y: contentY, opacity: contentOpacity } : undefined}
-          className="mx-auto flex w-full max-w-6xl flex-col justify-between gap-4 px-5 pb-[calc(5.25rem+env(safe-area-inset-bottom))] pt-12 md:flex-row md:items-end md:gap-6 md:px-8 md:pb-24 md:pt-20"
+          style={{ y: contentY, opacity: contentOpacity }}
+          className="mx-auto flex w-full max-w-6xl flex-col justify-between gap-4 px-5 pb-[calc(5.25rem+env(safe-area-inset-bottom))] pt-12 will-change-transform md:flex-row md:items-end md:gap-6 md:px-8 md:pb-24 md:pt-20"
         >
           <div className="max-w-xl">
             <motion.p
