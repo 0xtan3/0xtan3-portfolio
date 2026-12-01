@@ -24,7 +24,7 @@ export function Hero() {
     <section
       ref={heroRef}
       id="home"
-      className="order-1 relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-[#0b0c0b]"
+      className="order-1 hero-full-screen relative flex w-full flex-col justify-between overflow-hidden bg-[#0b0c0b]"
     >
       {/* Subtle Neutral Spotlight Ambient Highlight */}
       <Spotlight fill="rgba(245, 242, 235, 0.045)" />
@@ -83,54 +83,31 @@ export function Hero() {
         />
       </div>
 
-      {/* Top Brand Logo & Status Micro-Bar */}
+      {/* Top Micro-Bar (Desktop Only — Keeps Mobile Portrait Clean & Unobstructed) */}
+      <div aria-hidden="true" className="pt-[env(safe-area-inset-top)] md:hidden" />
       <motion.div
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, delay: 0.1, ease: EASE_OUT_EXPO }}
-        className="relative z-20 mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-4 pt-5 md:px-8 md:pt-7"
+        className="relative z-20 mx-auto hidden w-full max-w-6xl items-center justify-between gap-3 px-8 pt-7 md:flex"
       >
-        <div className="flex items-center gap-3.5">
-          <a
-            href="#home"
-            aria-label="0xtan3 — Akilesh Jayaraman"
-            className="shrink-0 transition-transform duration-200 hover:scale-[1.03]"
-          >
-            <img
-              src="/0xtan3-tag.png"
-              alt="0xtan3 graffiti logo"
-              width={1024}
-              height={766}
-              className="h-10 w-auto object-contain drop-shadow-[0_2px_12px_rgba(135,250,2,0.18)] md:h-11"
-            />
-          </a>
-
-          <div className="hidden items-center gap-2 rounded-full border border-white/10 bg-[#0b0c0b]/75 px-3 py-1 font-mono text-[10px] tracking-[0.14em] text-[#d6d4cc] backdrop-blur-md uppercase md:inline-flex">
-            <span className="relative flex h-2 w-2 shrink-0">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#e09b4b] opacity-60" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#e09b4b]" />
-            </span>
-            <span className="truncate">{PROFILE.location} · Tenazity</span>
-          </div>
-        </div>
-
-        <div className="inline-flex items-center gap-1.5 rounded-full border border-[#52a384]/35 bg-[#0b0c0b]/80 px-2.5 py-1 font-mono text-[9px] tracking-[0.14em] text-[#d6d4cc] backdrop-blur-md uppercase md:hidden">
-          <span className="relative flex h-1.5 w-1.5 shrink-0">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#52a384] opacity-75" />
-            <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#52a384]" />
+        <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#0b0c0b]/75 px-3 py-1 font-mono text-[10px] tracking-[0.14em] text-[#d6d4cc] backdrop-blur-md uppercase">
+          <span className="relative flex h-2 w-2 shrink-0">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#e09b4b] opacity-60" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-[#e09b4b]" />
           </span>
-          <span>Available · Tenazity</span>
+          <span className="truncate">{PROFILE.location} · Tenazity</span>
         </div>
 
-        <span className="hidden font-mono text-[10px] tracking-[0.16em] text-[#b4b7ae] uppercase md:inline-block">
-          DevSecOps · Security Graphs · Tenazity
+        <span className="font-mono text-[10px] tracking-[0.16em] text-[#b4b7ae] uppercase">
+          Scalable Solutions · Software &amp; Security · Tenazity
         </span>
       </motion.div>
 
       {/* Bottom Anchor Row With Parallax Lift & HoverBorderGradient CTA */}
       <motion.div
         style={{ y: contentY, opacity: contentOpacity }}
-        className="relative z-20 mx-auto flex w-full max-w-6xl flex-col justify-between gap-5 px-4 pb-24 pt-20 will-change-transform md:flex-row md:items-end md:gap-6 md:px-8 md:pb-24 md:pt-20"
+        className="relative z-20 mx-auto flex w-full max-w-6xl flex-col justify-between gap-5 px-4 pb-[calc(5.75rem+env(safe-area-inset-bottom))] pt-16 will-change-transform md:flex-row md:items-end md:gap-6 md:px-8 md:pb-24 md:pt-20"
       >
         <div className="max-w-2xl">
           <motion.p
@@ -139,7 +116,7 @@ export function Hero() {
             transition={{ duration: 0.35, delay: 0.04, ease: EASE_OUT_EXPO }}
             className="mb-2 font-mono text-xs font-medium tracking-[0.16em] text-[#e09b4b] uppercase"
           >
-            &gt;_ {PROFILE.handle} · Security AI &amp; Systems
+            &gt;_ Hi, I&apos;m {PROFILE.handle} · Founder @ Tenazity
             <span className="animate-cursor ml-1 inline-block h-3 w-1.5 bg-[#e09b4b] align-middle" />
           </motion.p>
 
@@ -170,38 +147,19 @@ export function Hero() {
           </h1>
 
           <TextGenerateEffect
-            words="Architecting cybersecurity graphs, Security AI & detection tooling — DevSecOps Engineer and Founder of Tenazity."
-            className="mt-3.5 max-w-lg text-sm leading-relaxed text-[#b4b7ae]"
+            words="I help teams and founders build scalable solutions — turning ambitious ideas into reliable products, cloud platforms, and intelligent systems."
+            className="mt-3.5 max-w-lg text-[15px] leading-relaxed text-[#d6d4cc] sm:text-sm sm:text-[#b4b7ae]"
             delay={0.2}
           />
         </div>
 
-        {/* Bottom-Right Aceternity HoverBorderGradient CTA & Social Links */}
+        {/* Bottom-Right Primary CTA & Social Links */}
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, delay: 0.24, ease: EASE_OUT_EXPO }}
           className="flex flex-col gap-3 sm:items-end"
         >
-          {/* Mobile: Services + WhatsApp Only First-Impression Action Bar */}
-          <div className="flex flex-wrap items-center gap-2.5 md:hidden">
-            <motion.a
-              whileTap={{ scale: 0.96 }}
-              href={PROFILE.socials.whatsapp}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-[#52a384] px-4 py-2.5 font-mono text-xs font-semibold text-[#0b0c0b] shadow-[0_8px_24px_rgba(82,163,132,0.28)] transition-transform active:scale-95"
-            >
-              <WhatsAppIcon className="h-3.5 w-3.5" />
-              <span>WhatsApp Me</span>
-            </motion.a>
-
-            <HoverBorderGradient href="#services" className="px-3.5 py-2">
-              <span>What I Build</span>
-              <ArrowDownRight className="h-3.5 w-3.5 text-[#e09b4b]" />
-            </HoverBorderGradient>
-          </div>
-
           <div className="hidden md:block">
             <HoverBorderGradient href="#overview">
               <span>Explore my work</span>
@@ -209,7 +167,18 @@ export function Hero() {
             </HoverBorderGradient>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <motion.a
+              whileTap={{ scale: 0.96 }}
+              href={PROFILE.socials.whatsapp}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 rounded-full bg-[#52a384] px-4 py-2.5 font-mono text-xs font-semibold text-[#0b0c0b] shadow-[0_8px_24px_rgba(82,163,132,0.28)] transition-transform active:scale-95 md:hidden"
+            >
+              <WhatsAppIcon className="h-3.5 w-3.5" />
+              <span>WhatsApp Me</span>
+            </motion.a>
+
             {[
               { href: PROFILE.socials.linkedin, label: 'LinkedIn', Icon: LinkedInIcon, ext: true, desktopOnly: false },
               { href: PROFILE.socials.github, label: 'GitHub', Icon: GitHubIcon, ext: true, desktopOnly: false },
@@ -229,9 +198,6 @@ export function Hero() {
                 <Icon className="h-4 w-4" />
               </motion.a>
             ))}
-            <span className="ml-1 font-mono text-[10px] tracking-[0.12em] text-[#8b9187] uppercase md:hidden">
-              · Proof &amp; Code
-            </span>
           </div>
         </motion.div>
       </motion.div>

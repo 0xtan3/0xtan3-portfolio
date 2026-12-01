@@ -113,6 +113,11 @@
   animation: cursor-blink 1.05s steps(2, start) infinite;
 }
 
+.hero-full-screen {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-graph-flow,
   .animate-cursor {
