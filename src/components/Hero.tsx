@@ -24,7 +24,7 @@ export function Hero() {
     <section
       ref={heroRef}
       id="home"
-      className="order-1 relative flex min-h-[88svh] w-full flex-col justify-between overflow-hidden bg-[#0b0c0b] md:min-h-[100svh]"
+      className="order-1 relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-[#0b0c0b]"
     >
       {/* Subtle Neutral Spotlight Ambient Highlight */}
       <Spotlight fill="rgba(245, 242, 235, 0.045)" />
