@@ -1,14 +1,8 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, X } from 'lucide-react';
-import { buildWhatsAppUrl, PROFILE } from '../data/portfolio';
+import { buildWhatsAppUrl, DEFAULT_WHATSAPP_MESSAGE, PROFILE } from '../data/portfolio';
 import { WhatsAppIcon } from './TechIcons';
-
-const QUICK_TOPICS = [
-  'Security Architecture / Graphs',
-  'DevSecOps & SIEM Engineering',
-  'Tenazity Product Sprint',
-] as const;
 
 interface WhatsAppWidgetProps {
   open?: boolean;
@@ -26,7 +20,6 @@ export function WhatsAppWidget({
     onOpenChange?.(resolved);
     if (controlledOpen === undefined) setInternalOpen(resolved);
   };
-  const [topic, setTopic] = useState<string>(QUICK_TOPICS[0]);
   const [message, setMessage] = useState('');
 
   useEffect(() => {
@@ -38,9 +31,9 @@ export function WhatsAppWidget({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [open]);
 
-  const text = `Hi Akilesh, I came across your portfolio and would like to connect about building a solution (${topic}).${
-    message.trim() ? `\n\n${message.trim()}` : ''
-  }`;
+  const text = message.trim()
+    ? `${DEFAULT_WHATSAPP_MESSAGE}\n\n${message.trim()}`
+    : DEFAULT_WHATSAPP_MESSAGE;
   const href = buildWhatsAppUrl(text);
 
   return (
@@ -83,43 +76,18 @@ export function WhatsAppWidget({
 
             <div className="space-y-3 p-4">
               <div>
-                <p className="font-mono text-[10px] tracking-[0.12em] text-[#8b9187] uppercase">
-                  Topic
-                </p>
-                <div className="mt-1.5 flex flex-wrap gap-1.5">
-                  {QUICK_TOPICS.map((item) => {
-                    const selected = topic === item;
-                    return (
-                      <button
-                        key={item}
-                        type="button"
-                        onClick={() => setTopic(item)}
-                        className={`rounded-md border px-2 py-1 font-mono text-[10px] transition-colors ${
-                          selected
-                            ? 'border-[#52a384] bg-[#52a384]/15 text-[#8ad1b6]'
-                            : 'border-white/10 bg-[#0b0c0b] text-[#9da399] hover:border-white/25'
-                        }`}
-                      >
-                        {item}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              <div>
                 <label
                   htmlFor="wa-widget-note"
                   className="block font-mono text-[10px] tracking-[0.12em] text-[#8b9187] uppercase"
                 >
-                  Quick note (optional)
+                  Message (optional)
                 </label>
                 <textarea
                   id="wa-widget-note"
                   rows={2}
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Share context or preferred time..."
+                  placeholder="Share what you're looking to build..."
                   className="mt-1.5 w-full resize-none rounded-lg border border-white/10 bg-[#0b0c0b] px-3 py-2 text-xs text-[#f5f2eb] placeholder-[#686e65] transition-colors focus:border-[#52a384] focus:outline-none"
                 />
               </div>

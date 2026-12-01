@@ -41,8 +41,8 @@ export function Hero() {
       id="home"
       className="order-1 hero-full-screen relative flex w-full flex-col justify-between overflow-x-clip bg-[#0b0c0b]"
     >
-      {/* Subtle Neutral Spotlight Ambient Highlight */}
-      <Spotlight fill="rgba(245, 242, 235, 0.045)" />
+      {/* Subtle Neutral Spotlight Ambient Highlight (Desktop) */}
+      <Spotlight className="hidden md:block" fill="rgba(245, 242, 235, 0.045)" />
 
       {/* Full-Bleed Portrait Extending Cleanly Above Notch / Safe-Area Edge */}
       <div
@@ -56,19 +56,21 @@ export function Hero() {
           <motion.img
             src="/akilesh-hero.jpg"
             alt="Akilesh Jayaraman (0xtan3)"
-            initial={{ opacity: 0, scale: 1.07 }}
+            initial={canParallax ? { opacity: 0, scale: 1.07 } : false}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1.05, ease: EASE_OUT_EXPO }}
-            className="h-full w-full object-cover object-[70%_16%] will-change-transform sm:object-[62%_16%]"
+            className="h-full w-full object-cover object-[70%_16%] sm:object-[62%_16%]"
           />
         </motion.div>
 
-        {/* Silky GPU-composited scroll curtain dimming portrait smoothly without pixel shift jitter */}
-        <motion.div
-          aria-hidden="true"
-          style={{ opacity: heroVeilOpacity }}
-          className="pointer-events-none absolute inset-0 bg-[#0b0c0b] will-change-[opacity]"
-        />
+        {/* Scroll curtain on fine-pointer desktop only */}
+        {canParallax && (
+          <motion.div
+            aria-hidden="true"
+            style={{ opacity: heroVeilOpacity }}
+            className="pointer-events-none absolute inset-0 bg-[#0b0c0b] will-change-[opacity]"
+          />
+        )}
 
         {/* Desktop horizontal dark gradient melting seamlessly into #0b0c0b */}
         <div
@@ -131,12 +133,15 @@ export function Hero() {
       {/* Bottom Anchor Row Seated Within 100svh Safe Area on Mobile & Full Frame on Desktop */}
       <div className="relative z-20 flex min-h-[100svh] w-full flex-col justify-end md:min-h-0">
         <motion.div
-          style={{ y: contentY, opacity: contentOpacity }}
-          className="mx-auto flex w-full max-w-6xl flex-col justify-between gap-4 px-5 pb-[calc(5.25rem+env(safe-area-inset-bottom))] pt-12 will-change-transform md:flex-row md:items-end md:gap-6 md:px-8 md:pb-24 md:pt-20"
+          initial={canParallax ? undefined : { opacity: 0, y: 12 }}
+          animate={canParallax ? undefined : { opacity: 1, y: 0 }}
+          transition={canParallax ? undefined : { duration: 0.4, ease: EASE_OUT_EXPO }}
+          style={canParallax ? { y: contentY, opacity: contentOpacity } : undefined}
+          className="mx-auto flex w-full max-w-6xl flex-col justify-between gap-4 px-5 pb-[calc(5.25rem+env(safe-area-inset-bottom))] pt-12 md:flex-row md:items-end md:gap-6 md:px-8 md:pb-24 md:pt-20"
         >
           <div className="max-w-xl">
             <motion.p
-              initial={{ opacity: 0, y: 8 }}
+              initial={canParallax ? { opacity: 0, y: 8 } : false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.35, delay: 0.04, ease: EASE_OUT_EXPO }}
               className="mb-1.5 font-mono text-[11px] font-medium tracking-[0.16em] text-[#e09b4b] uppercase md:mb-2 md:text-xs"
@@ -152,7 +157,7 @@ export function Hero() {
               <span className="block overflow-hidden">
                 <motion.span
                   className="block"
-                  initial={{ y: '105%', opacity: 0 }}
+                  initial={canParallax ? { y: '105%', opacity: 0 } : false}
                   animate={{ y: '0%', opacity: 1 }}
                   transition={{ duration: 0.45, delay: 0.08, ease: EASE_OUT_EXPO }}
                 >
@@ -162,7 +167,7 @@ export function Hero() {
               <span className="block overflow-hidden">
                 <motion.span
                   className="block"
-                  initial={{ y: '105%', opacity: 0 }}
+                  initial={canParallax ? { y: '105%', opacity: 0 } : false}
                   animate={{ y: '0%', opacity: 1 }}
                   transition={{ duration: 0.45, delay: 0.14, ease: EASE_OUT_EXPO }}
                 >
@@ -171,16 +176,22 @@ export function Hero() {
               </span>
             </h1>
 
-            <TextGenerateEffect
-              words="Building scalable software, cloud & digital solutions at Tenazity."
-              className="mt-2.5 max-w-md text-sm leading-relaxed text-[#d6d4cc] md:mt-3.5 md:max-w-lg md:text-[#b4b7ae]"
-              delay={0.18}
-            />
+            {canParallax ? (
+              <TextGenerateEffect
+                words="Building scalable software, cloud & digital solutions at Tenazity."
+                className="mt-2.5 max-w-md text-sm leading-relaxed text-[#d6d4cc] md:mt-3.5 md:max-w-lg md:text-[#b4b7ae]"
+                delay={0.18}
+              />
+            ) : (
+              <p className="mt-2.5 max-w-md text-sm leading-relaxed text-[#d6d4cc]">
+                Building scalable software, cloud &amp; digital solutions at Tenazity.
+              </p>
+            )}
           </div>
 
           {/* Primary CTA (Clean Mobile Single Action / Desktop Work CTA + Socials) */}
           <motion.div
-            initial={{ opacity: 0, y: 12 }}
+            initial={canParallax ? { opacity: 0, y: 12 } : false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, delay: 0.22, ease: EASE_OUT_EXPO }}
             className="flex flex-col gap-3 sm:items-end"

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { ArrowUpRight, Check, Copy, ExternalLink } from 'lucide-react';
 import { motion } from 'framer-motion';
-import { buildWhatsAppUrl, PROFILE } from '../data/portfolio';
+import { buildWhatsAppUrl, DEFAULT_WHATSAPP_MESSAGE, PROFILE } from '../data/portfolio';
 import { GitHubIcon, LinkedInIcon, WhatsAppIcon } from './TechIcons';
 import { DirectionalSlide } from './ui/DirectionalSlide';
 
@@ -40,9 +40,9 @@ export function ContactSection() {
   );
 
   const mobileWhatsappUrl = buildWhatsAppUrl(
-    `Hi Akilesh, I came across your portfolio and would like to connect about building a solution (${focus}).${
-      mobileNote.trim() ? `\n\n${mobileNote.trim()}` : ''
-    }`,
+    mobileNote.trim()
+      ? `${DEFAULT_WHATSAPP_MESSAGE}\n\n${mobileNote.trim()}`
+      : DEFAULT_WHATSAPP_MESSAGE,
   );
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -96,54 +96,22 @@ export function ContactSection() {
                 className="mt-3 text-2xl font-semibold leading-tight tracking-[-0.03em] text-[#f5f2eb]"
                 style={{ fontFamily: 'var(--font-display)' }}
               >
-                Ready to build or scale securely?
+                Ready to build something scalable?
               </h2>
               <p className="mt-1.5 text-xs leading-relaxed text-[#9da399]">
-                Pick a topic and message me directly — fastest way to start a conversation.
+                Message me directly on WhatsApp — fastest way to start a conversation.
               </p>
 
               <div className="mt-4">
-                <p className="font-mono text-[10px] tracking-[0.14em] text-[#8b9187] uppercase">
-                  Select Service Topic
-                </p>
-                <div className="mt-2 flex flex-wrap gap-1.5">
-                  {FOCUS_OPTIONS.map((opt) => {
-                    const active = focus === opt;
-                    return (
-                      <button
-                        key={opt}
-                        type="button"
-                        onClick={() => setFocus(opt)}
-                        className={`relative rounded-lg border px-2.5 py-1.5 font-mono text-[11px] transition-colors ${
-                          active
-                            ? 'border-[#52a384] text-[#8ad1b6]'
-                            : 'border-white/10 bg-[#0b0c0b] text-[#9da399]'
-                        }`}
-                      >
-                        {active && (
-                          <motion.span
-                            layoutId="mobile-wa-topic"
-                            transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                            className="absolute inset-0 rounded-[7px] bg-[#52a384]/15"
-                          />
-                        )}
-                        <span className="relative z-10">{opt}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              <div className="mt-3.5">
                 <label htmlFor="mob-wa-note" className="sr-only">
-                  Quick note
+                  Message note
                 </label>
                 <input
                   id="mob-wa-note"
                   type="text"
                   value={mobileNote}
                   onChange={(e) => setMobileNote(e.target.value)}
-                  placeholder="Quick context or timeline (optional)..."
+                  placeholder="Add an optional quick note..."
                   className="w-full rounded-lg border border-white/10 bg-[#0b0c0b] px-3.5 py-2.5 text-xs text-[#f5f2eb] placeholder-[#686e65] transition-colors focus:border-[#52a384] focus:outline-none"
                 />
               </div>
