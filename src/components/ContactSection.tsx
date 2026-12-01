@@ -34,13 +34,13 @@ export function ContactSection() {
   ].join('\n');
 
   const whatsappUrl = buildWhatsAppUrl(
-    `Hi Akilesh, reaching out about [${focus}].\n\n${
-      details || 'Would like to connect.'
+    `Hi Akilesh, I came across your portfolio and would like to connect about building a solution (${focus}).\n\n${
+      details || 'Would love to discuss how we can work together.'
     }${name ? `\n— ${name}` : ''}`,
   );
 
   const mobileWhatsappUrl = buildWhatsAppUrl(
-    `Hi Akilesh, reaching out regarding ${focus}.${
+    `Hi Akilesh, I came across your portfolio and would like to connect about building a solution (${focus}).${
       mobileNote.trim() ? `\n\n${mobileNote.trim()}` : ''
     }`,
   );

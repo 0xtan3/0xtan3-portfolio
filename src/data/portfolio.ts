@@ -73,15 +73,16 @@ export interface MobileServiceItem {
   externalLabel?: string;
 }
 
+export const DEFAULT_WHATSAPP_MESSAGE =
+  'Hi Akilesh, I came across your portfolio and would like to connect about building a solution together.';
+
 export function buildWhatsAppUrl(text?: string) {
   const params = new URLSearchParams({
     phone: '918248320785',
     type: 'phone_number',
     app_absent: '0',
+    text: text?.trim() || DEFAULT_WHATSAPP_MESSAGE,
   });
-  if (text?.trim()) {
-    params.set('text', text.trim());
-  }
   return `https://api.whatsapp.com/send/?${params.toString()}`;
 }
 
@@ -205,7 +206,7 @@ export const MOBILE_SERVICES: MobileServiceItem[] = [
       'Private graph-grounded AI pipelines that turn logs, CVE feeds & security alerts into accurate triage verdicts.',
     deliverables: ['Agentic RAG Pipelines', 'SOC Triage Copilots', 'Low-Latency Routing'],
     whatsappMessage:
-      "Hi Akilesh, I'd like to discuss building a Security AI / Agentic RAG system.",
+      'Hi Akilesh, I came across your portfolio and would like to connect about building a Security AI & Agentic RAG solution.',
   },
   {
     id: 'graphs',
@@ -216,7 +217,7 @@ export const MOBILE_SERVICES: MobileServiceItem[] = [
       'Map IAM identities, cloud assets & workload edges to expose shortest breach paths and real blast radius.',
     deliverables: ['Attack-Path Traversal', 'Entity Resolution', 'Blast-Radius Scoring'],
     whatsappMessage:
-      "Hi Akilesh, I'd like to explore Cybersecurity Graph / Attack-Path architecture.",
+      'Hi Akilesh, I came across your portfolio and would like to connect about building a Security Graph / Attack-Path solution.',
   },
   {
     id: 'devsecops',
@@ -227,7 +228,7 @@ export const MOBILE_SERVICES: MobileServiceItem[] = [
       'High-speed Go/ClickHouse Sigma compilation, automated CI/CD hardening & encrypted Linux data protection.',
     deliverables: ['ClickHouse SIEM Compilers', 'CI/CD Security Gates', 'LUKS Volume Security'],
     whatsappMessage:
-      'Hi Akilesh, reaching out regarding DevSecOps or SIEM detection engineering.',
+      'Hi Akilesh, I came across your portfolio and would like to connect about DevSecOps & SIEM engineering solutions.',
     projectId: 'gosigmach',
   },
   {
@@ -239,7 +240,7 @@ export const MOBILE_SERVICES: MobileServiceItem[] = [
       'End-to-end product delivery in Next.js, TypeScript, PostgreSQL & AWS across India and New Zealand.',
     deliverables: ['Full-Stack SaaS MVPs', 'Next.js & TypeScript UI', 'AWS Cloud Backends'],
     whatsappMessage:
-      "Hi Akilesh, I'd like to discuss building a product or platform with Tenazity.",
+      'Hi Akilesh, I came across your portfolio and would like to connect about building a product or cloud solution with Tenazity.',
     projectId: 'tenazity',
     externalUrl: 'https://tenazity.com',
     externalLabel: 'tenazity.com',

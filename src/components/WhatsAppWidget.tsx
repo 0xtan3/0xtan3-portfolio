@@ -38,7 +38,7 @@ export function WhatsAppWidget({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [open]);
 
-  const text = `Hi Akilesh, reaching out regarding ${topic}.${
+  const text = `Hi Akilesh, I came across your portfolio and would like to connect about building a solution (${topic}).${
     message.trim() ? `\n\n${message.trim()}` : ''
   }`;
   const href = buildWhatsAppUrl(text);
