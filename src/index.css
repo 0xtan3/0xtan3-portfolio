@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #0b0c0b;
+  --color-surface: #121412;
+  --color-surface-elevated: #171a17;
+  --color-border-subtle: rgba(255, 255, 255, 0.08);
+  --color-amber-warm: #e09b4b;
+  --color-amber-light: #ebb774;
+  --color-forest-pine: #3d7a63;
+  --color-emerald-signal: #52a384;
+
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-condensed: "Anton", Impact, system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #0b0c0b;
+    color: #f5f2eb;
+    font-family: var(--font-sans);
+    overflow-x: clip;
+    max-width: 100%;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  ::-webkit-scrollbar {
+    width: 7px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0b0c0b;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #272b27;
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #e09b4b;
+  }
+}
+
+/* Precision engineering dot matrix backdrop (subtle, never noisy) */
+.engineering-grid-bg {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.055) 1px, transparent 0);
+  background-size: 28px 28px;
+}
+
+/* Subtle interactive spotlight border glow */
+.spotlight-surface {
+  position: relative;
+}
+
+.spotlight-surface::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(224, 155, 75, 0.1),
+    rgba(61, 122, 99, 0.05) 48%,
+    transparent 74%
+  );
+}
+
+.spotlight-surface:hover::before {
+  opacity: 1;
+}
+
+/* Smooth GPU-composited marching packet flow for active security attack-graph edges */
+@keyframes graph-edge-flow {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-graph-flow {
+  stroke-dasharray: 6 6;
+  animation: graph-edge-flow 1.1s linear infinite;
+}
+
+@keyframes cursor-blink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.animate-cursor {
+  animation: cursor-blink 1.05s steps(2, start) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-graph-flow,
+  .animate-cursor {
+    animation: none;
+  }
+}
