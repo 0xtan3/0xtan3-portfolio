@@ -115,7 +115,7 @@
 
 .hero-full-screen {
   min-height: 100vh;
-  min-height: 100dvh;
+  min-height: 100lvh;
 }
 
 @media (prefers-reduced-motion: reduce) {
